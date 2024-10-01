@@ -5,4 +5,6 @@
 > This repo is only for a ComSci student who's name is Bin Ma studying in RHUL.
 ---
 * Arthur: Bin Ma(Panda) 101061823
-* Update Time: 30-09-2024 22:22PM (+01:00)
+* Update Time: 01-10-2024 11:03PM (+01:00)
+---
+This repo is for Software Engineering (CS2800)
