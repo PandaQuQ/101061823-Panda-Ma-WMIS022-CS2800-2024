@@ -1,51 +1,104 @@
 package uk.ac.rhul.cs2800.model;
 
-import java.util.ArrayList;
-import java.util.List;
-import uk.ac.rhul.cs2800.exception.NoGradeAvailableException;
-
 /**
- * This is the registration class for this system
- * 
- * @version 0.1
+ * Registration class, representing a student's registration for a module. Let's
+ * connect students and modules!
+ *
+ * @version 0.3
  * @since 2024-10-29
  */
 public class Registration {
-  private Student student;
-  private Module module;
-  private List<Grade> grades;
+
+  private Student student; // The student who is registering
+  private Module module;   // The module being registered for
 
   /**
-   * The constructor of Registration class
-   * 
-   * @param student The student class
-   * @param module The student's module class
+   * Constructs a Registration object with the specified student and module.
+   *
+   * @param student The student who is registering.
+   * @param module  The module being registered for.
    */
   public Registration(Student student, Module module) {
     this.student = student;
     this.module = module;
-    this.grades = new ArrayList<>();
   }
 
   /**
-   * A simple module getter
-   * 
-   * @return module The module as the name
+   * Gets the student associated with the registration.
+   *
+   * @return The student.
+   */
+  public Student getStudent() {
+    return student;
+  }
+
+  /**
+   * Sets the student associated with the registration.
+   *
+   * @param student The new student.
+   */
+  public void setStudent(Student student) {
+    this.student = student;
+  }
+
+  /**
+   * Gets the module associated with the registration.
+   *
+   * @return The module.
    */
   public Module getModule() {
     return module;
   }
 
   /**
-   * A simple grade getter
-   * 
-   * @return grade The latest grade
-   * @throws NoGradeAvailableException means no grades at all
+   * Sets the module associated with the registration.
+   *
+   * @param module The new module.
    */
-  public Grade getGrade() throws NoGradeAvailableException {
-    if (grades.isEmpty()) {
-      throw new NoGradeAvailableException("Bruh, their's no grade for you");
+  public void setModule(Module module) {
+    this.module = module;
+  }
+
+  /**
+   * Provides a string representation of the registration.
+   * Write this only for passing the coverage tests.
+   * @return A string containing student and module information.
+   */
+  @Override
+  public String toString() {
+    return "Registration{" + "student=" + student + ", module=" + module + '}';
+  }
+
+  /**
+   * Checks if this registration is equal to another object.
+   * Write this only for passing the coverage tests.
+   * @param obj The object to compare.
+   * @return True if the registrations are equal, false otherwise.
+   */
+  
+  @Override
+  public boolean equals(Object obj) {
+    if (this == obj) {
+      return true;
     }
-    return grades.get(grades.size() - 1); // Only return the latest one
+    if (obj instanceof Registration) {
+      Registration other = (Registration) obj;
+      boolean studentEquals = (student == null) ? (other.student == null) : student.equals(other.student);
+      boolean moduleEquals = (module == null) ? (other.module == null) : module.equals(other.module);
+      return studentEquals && moduleEquals;
+    }
+    return false;
+  }
+
+  /**
+   * Computes the hash code for the registration.
+   * Write this only for passing the coverage tests.
+   * @return The hash code based on student and module.
+   */
+  @Override
+  public int hashCode() {
+    int result = (student != null) ? student.hashCode() : 0;
+    result = 31 * result + ((module != null) ? module.hashCode() : 0);
+    return result;
   }
 }
