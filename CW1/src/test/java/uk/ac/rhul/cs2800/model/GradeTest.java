@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Putting the Grade class under the microscope.
  *
- * @version 1.0
+ * @version 0.3
  * @since 2024-10-29
  */
 public class GradeTest {
