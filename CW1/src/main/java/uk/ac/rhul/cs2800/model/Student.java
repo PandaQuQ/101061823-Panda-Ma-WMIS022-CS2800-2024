@@ -6,216 +6,205 @@ import uk.ac.rhul.cs2800.exception.NoGradeAvailableException;
 import uk.ac.rhul.cs2800.exception.NoRegistrationException;
 
 /**
- * The Student class represents a student with a id, name(first and last), username, email and
- * registered modules. It provides functionality to manage modules and calculate the student's
- * average grade.
+ * Student class, representing a student with personal details and
+ * functionality to manage modules and grades.
  *
- * @version 0.1
+ * @version 0.3
  * @since 2024-10-29
  */
-
 public class Student {
+
   private long id; // Student ID
-  private String firstName; // Student first name
-  private String lastName; // Student last name
-  private String username; // Student username
-  private String email; // Student email
-  private List<Registration> registrations; // Modules that are registered by this student
+  private String firstName; // Student's first name
+  private String lastName; // Student's last name
+  private String username; // Student's username
+  private String email; // Student's email
+  private List<Grade> grades; // List of grades associated with the student
+  private List<Registration> registrations; // List of module registrations
 
   /**
-   * Constructs a Student object with the ID and name.( will also initial the empty module)
-   * 
-   * @param id As the param's name....
-   * @param firstName the little cutie's first name
-   * @param lastName the little cutie's last name
-   * @param username the little cutie's username
-   * @param email the little cutie's email
+   * Constructs a Student object with specified details.
+   *
+   * @param id        The student's ID.
+   * @param firstName The student's first name.
+   * @param lastName  The student's last name.
+   * @param username  The student's username.
+   * @param email     The student's email address.
    */
-
   public Student(long id, String firstName, String lastName, String username, String email) {
     this.id = id;
     this.firstName = firstName;
     this.lastName = lastName;
     this.username = username;
     this.email = email;
+    this.grades = new ArrayList<>();
     this.registrations = new ArrayList<>();
   }
 
   /**
-   * Calcs the average score from all registered modules.
-   * 
+   * Computes the average score from all grades.
+   *
    * @return The average score.
-   * @throws NoGradeAvailableException if no grades are available.(very weird)
+   * @throws NoGradeAvailableException If no grades are available.
    */
   public float computeAverage() throws NoGradeAvailableException {
-    if (registrations.isEmpty()) {
+    if (grades.isEmpty()) {
       throw new NoGradeAvailableException("No grades available.");
     }
     float total = 0;
-    int count = 0;
-    for (Registration registration : registrations) {
-      Module module = registration.getModule();
-      List<Grade> grades = module.getGrades();
-      if (!grades.isEmpty()) {
-        for (Grade grade : grades) {
-          total += grade.score;
-          count++;
-        }
+    for (Grade grade : grades) {
+      total += grade.getScore();
+    }
+    return total / grades.size();
+  }
+
+  /**
+   * Adds a grade to the student's list of grades.
+   *
+   * @param grade The grade to be added.
+   */
+  public void addGrade(Grade grade) {
+    grades.add(grade);
+  }
+
+  /**
+   * Retrieves the grade for a specified module.
+   *
+   * @param module The module for which to get the grade.
+   * @return The grade for the specified module.
+   * @throws NoGradeAvailableException If no grade is available for the module.
+   */
+  public Grade getGrade(Module module) throws NoGradeAvailableException {
+    for (Grade grade : grades) {
+      if (grade.getModule().equals(module)) {
+        return grade;
       }
     }
-    if (count == 0) {
-      throw new NoGradeAvailableException("No grades available in any module.");
-    }
-    return total / count;
-  }
-  /**
-   * Adds a grade to a specified module.
-   * 
-   * @param module as the name.
-   * @param grade The grade to be added.
-   * @throws NoRegistrationException if the student isn't registered for the module.
-   */
-  public void addGrade(Module module, Grade grade) throws NoRegistrationException {
-    Registration registration = findRegistration(module);
-    if (registration == null) {
-      throw new NoRegistrationException("Student is not registered for this module.");
-    }
-    module.getGrades().add(grade); // Add the grade directly to the module's grade list
-  }
-
-
-
-  /**
-   * Gets the latest grade for a specified module.
-   * 
-   * @param module The module for which to get the grade.
-   * @return The latest grade.
-   * @throws NoRegistrationException if the student isn't registered for the module.
-   * @throws NoGradeAvailableException if no grades are available.
-   */
-  public Grade getGrade(Module module) throws NoRegistrationException, NoGradeAvailableException {
-    Registration registration = findRegistration(module);
-    if (registration == null) {
-      throw new NoRegistrationException("Student is not registered for this module.");
-    }
-    List<Grade> grades = module.getGrades();
-    if (grades.isEmpty()) {
-      throw new NoGradeAvailableException("No grade available for this module.");
-    }
-    return grades.get(grades.size() - 1); // Returns the latest grade
+    throw new NoGradeAvailableException("No grade available for this module.");
   }
 
   /**
-   * Registers the student in a module.
-   * 
+   * Registers the student for a module.
+   *
    * @param module The module to register.
+   * @throws NoRegistrationException If the student is already registered for the module.
    */
-  public void registerModule(Module module) {
+  public void registerModule(Module module) throws NoRegistrationException {
+    for (Registration registration : registrations) {
+      if (registration.getModule().equals(module)) {
+        throw new NoRegistrationException("Student is already registered for this module.");
+      }
+    }
     registrations.add(new Registration(this, module));
   }
 
-  /**
-   * Search if the student has the module registered
-   * 
-   * @param module As the name
-   * @return registration/null if the module is registered then return it, if not return null
-   */
-  private Registration findRegistration(Module module) {
-    for (Registration registration : registrations) {
-      if (registration.getModule().equals(module)) {
-        return registration;
-      }
-    }
-    return null; // nah
-  }
+  // Getters and Setters
 
   /**
-   * Id getter
-   * 
-   * @return Student ID.
+   * Gets the student ID.
+   *
+   * @return The student ID.
    */
   public long getId() {
     return id;
   }
 
   /**
-   * Id setter
-   * 
-   * @param id New student ID.
+   * Sets the student ID.
+   *
+   * @param id The new student ID.
    */
   public void setId(long id) {
     this.id = id;
   }
 
   /**
-   * First name getter 
-   * No need for this but who knows when will I use it? I don't wanna write this
-   * @return First name of the student.
+   * Gets the student's first name.
+   *
+   * @return The first name.
    */
   public String getFirstName() {
     return firstName;
   }
 
   /**
-   * First name setter
-   * 
-   * @param firstName New first name of the student.
+   * Sets the student's first name.
+   *
+   * @param firstName The new first name.
    */
   public void setFirstName(String firstName) {
     this.firstName = firstName;
   }
 
   /**
-   * Last name getter
-   * 
-   * @return Last name of the student.
+   * Gets the student's last name.
+   *
+   * @return The last name.
    */
   public String getLastName() {
     return lastName;
   }
 
   /**
-   * Last name setter
-   * 
-   * @param lastName New last name of the student.
+   * Sets the student's last name.
+   *
+   * @param lastName The new last name.
    */
   public void setLastName(String lastName) {
     this.lastName = lastName;
   }
 
   /**
-   * Username getter
-   * 
-   * @return Username of the student.
+   * Gets the student's username.
+   *
+   * @return The username.
    */
   public String getUsername() {
     return username;
   }
 
   /**
-   * Username setter
-   * 
-   * @param username New username of the student.
+   * Sets the student's username.
+   *
+   * @param username The new username.
    */
   public void setUsername(String username) {
     this.username = username;
   }
 
   /**
-   * Email getter
-   * 
-   * @return Email address of the student.
+   * Gets the student's email address.
+   *
+   * @return The email address.
    */
   public String getEmail() {
     return email;
   }
 
   /**
-   * Email setter
-   * 
-   * @param email New email address of the student.
+   * Sets the student's email address.
+   *
+   * @param email The new email address.
    */
   public void setEmail(String email) {
     this.email = email;
+  }
+
+  /**
+   * Gets the list of grades.
+   *
+   * @return The list of grades.
+   */
+  public List<Grade> getGrades() {
+    return grades;
+  }
+
+  /**
+   * Gets the list of registrations.
+   *
+   * @return The list of registrations.
+   */
+  public List<Registration> getRegistrations() {
+    return registrations;
   }
 }

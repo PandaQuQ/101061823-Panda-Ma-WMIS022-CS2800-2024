@@ -1,115 +1,271 @@
 package uk.ac.rhul.cs2800.model;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
+
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import uk.ac.rhul.cs2800.exception.NoGradeAvailableException;
 import uk.ac.rhul.cs2800.exception.NoRegistrationException;
 
 /**
- * Test class for the Student model, ensuring correct functionality for module registration, grade
- * management, and grade average calculations.
- * 
- * @version 0.1
- * @since 2024-10-27
+ * Testing the Student class because we need to make sure it actually works.
+ *
+ * @version 0.3
+ * @since 2024-10-29
  */
-class StudentTest {
+public class StudentTest {
+
   private Student student;
   private Module module1;
   private Module module2;
+  private Grade grade1;
+  private Grade grade2;
 
   /**
-   * Sets up a new Student and Module instance before each test.
+   * Setting up our test subjects. 
    */
   @BeforeEach
-  void setUp() {
-    student = new Student(1L, "John", "Doe", "jdoe", "jdoe@example.com");
-    module1 = new Module("CS101", "Intro to CS", true);
-    module2 = new Module("MATH101", "Calculus", true);
-    student.registerModule(module1); // Register module1 only for testing
+  public void setUp() {
+    // Initialize some students and modules
+    student = new Student(1L, "John", "Doe", "jd123", "john.doe@example.com");
+    module1 = new Module("CS101", "Introduction to Computer Science", true);
+    module2 = new Module("CS102", "Data Structures", false);
+    grade1 = new Grade(85, module1);
+    grade2 = new Grade(90, module2);
   }
 
   /**
-   * Tests registering a module and adding a grade without throwing an exception.
+   * Test 1: Making sure the constructor and getters are doing their job.
    */
   @Test
-  @DisplayName("Registering a module should add it to the registrations list")
-  void testRegisterModule() {
+  public void testConstructorAndGetters() {
+    // Test 1
+    assertEquals(1L, student.getId());
+    assertEquals("John", student.getFirstName());
+    assertEquals("Doe", student.getLastName());
+    assertEquals("jd123", student.getUsername());
+    assertEquals("john.doe@example.com", student.getEmail());
+  }
+
+  /**
+   * Test 2: Change some things up with the setters.
+   */
+  @Test
+  public void testSetters() {
+    // Test 2
+    student.setId(2L);
+    student.setFirstName("Jane");
+    student.setLastName("Smith");
+    student.setUsername("js456");
+    student.setEmail("jane.smith@example.com");
+
+    assertEquals(2L, student.getId());
+    assertEquals("Jane", student.getFirstName());
+    assertEquals("Smith", student.getLastName());
+    assertEquals("js456", student.getUsername());
+    assertEquals("jane.smith@example.com", student.getEmail());
+  }
+
+  /**
+   * Test 3: Register for a module.
+   */
+  @Test
+  public void testRegisterModule() throws NoRegistrationException {
+    // Test 3
+    student.registerModule(module1);
+    assertEquals(1, student.getRegistrations().size());
+    assertEquals(module1, student.getRegistrations().get(0).getModule());
+  }
+
+  /**
+   * Test 4: NoDuplicate
+   */
+  @Test
+  public void testRegisterModuleDuplicate() {
+    // Test 4
+    assertThrows(NoRegistrationException.class, () -> {
+      student.registerModule(module1);
+      student.registerModule(module1);
+    });
+  }
+
+  /**
+   * Test 5: AddGrade test
+   */
+  @Test
+  public void testAddGrade() {
+    // Test 5
+    student.addGrade(grade1);
+    assertEquals(1, student.getGrades().size());
+    assertEquals(grade1, student.getGrades().get(0));
+  }
+
+  /**
+   * Test 6: Compute average without grades. Shouldn't work!
+   */
+  @Test
+  public void testComputeAverageNoGrades() {
+    // Test 6
+    assertThrows(NoGradeAvailableException.class, () -> {
+      student.computeAverage();
+    });
+  }
+
+  /**
+   * Test 7: Compute average with grades.
+   */
+  @Test
+  public void testComputeAverage() throws NoGradeAvailableException {
+    // Test 7
+    student.addGrade(grade1);
+    student.addGrade(grade2);
+    float average = student.computeAverage();
+    assertEquals(87.5f, average);
+  }
+
+  /**
+   * Test 8: Getting a grade for a specific module.
+   */
+  @Test
+  public void testGetGrade() throws NoGradeAvailableException {
+    // Test 8
+    student.addGrade(grade1);
+    Grade retrievedGrade = student.getGrade(module1);
+    assertEquals(grade1, retrievedGrade);
+  }
+
+  /**
+   * Test 9: Trying to get a grade for a module without grades.
+   */
+  @Test
+  public void testGetGradeNoGrade() {
+    // Test 9
+    assertThrows(NoGradeAvailableException.class, () -> {
+      student.getGrade(module1);
+    });
+  }
+
+  /**
+   * Test 10: Checking out all the grades.
+   */
+  @Test
+  public void testGetGrades() {
+    // Test 10
+    student.addGrade(grade1);
+    student.addGrade(grade2);
+    assertEquals(2, student.getGrades().size());
+    assertTrue(student.getGrades().contains(grade1));
+    assertTrue(student.getGrades().contains(grade2));
+  }
+
+  /**
+   * Test 11: Looking at the registered modules.
+   */
+  @Test
+  public void testGetRegistrations() throws NoRegistrationException {
+    // Test 11
+    student.registerModule(module1);
     student.registerModule(module2);
-    assertDoesNotThrow(() -> student.addGrade(module2, new Grade(85)),
-        "Student should be able to add a grade to the registered module.");
+    assertEquals(2, student.getRegistrations().size());
+    assertEquals(module1, student.getRegistrations().get(0).getModule());
+    assertEquals(module2, student.getRegistrations().get(1).getModule());
   }
 
   /**
-   * Tests adding a grade to a registered module.
-   * 
-   * @throws NoRegistrationException if the student is not registered for the module.
+   * Test 12: Grades setter (hope I can get this in real life XD)
    */
   @Test
-  @DisplayName("Adding a grade to a registered module")
-  void testAddGrade() throws NoRegistrationException {
-    Grade grade = new Grade(85);
-    student.addGrade(module1, grade);
-    assertEquals(85, module1.getGrades().get(0).score, "Grade should be added to the module.");
+  public void testSetGrades() {
+    // Test 12
+    student.getGrades().add(grade1);
+    assertEquals(1, student.getGrades().size());
   }
 
   /**
-   * Tests computing the average of multiple grades.
-   * 
-   * @throws NoGradeAvailableException if there are no grades available.
+   * Test 13: Directly adding registrations.
    */
   @Test
-  @DisplayName("Computing average with multiple grades")
-  void testComputeAverageWithGrades() throws NoGradeAvailableException {
-    module1.getGrades().add(new Grade(80));
-    module1.getGrades().add(new Grade(90));
-    assertEquals(85, student.computeAverage(), "Average should be correctly calculated.");
+  public void testSetRegistrations() throws NoRegistrationException {
+    // Test 13
+    student.registerModule(module1);
+    assertEquals(1, student.getRegistrations().size());
   }
 
   /**
-   * Tests that an exception is thrown when computing the average with no grades.
+   * Test 14: Adding more grades and computing average.
    */
   @Test
-  @DisplayName("Throws exception when computing average with no grades")
-  void testComputeAverageNoGrades() {
-    assertThrows(NoGradeAvailableException.class, student::computeAverage,
-        "Should throw exception when no grades.");
+  public void testComputeAverageMultipleGrades() throws NoGradeAvailableException {
+    // Test 14
+    student.addGrade(grade1);
+    student.addGrade(new Grade(75, module1));
+    student.addGrade(grade2);
+    float average = student.computeAverage();
+    assertEquals(83.333336f, average);
   }
 
   /**
-   * Tests retrieving the latest grade from a registered module.
-   * 
-   * @throws NoGradeAvailableException if there are no grades available.
-   * @throws NoRegistrationException if the student is not registered for the module.
+   * Test 15: Getting a grade when there are multiple grades. Should be the latest one
    */
   @Test
-  @DisplayName("Retrieve the latest grade from a registered module")
-  void testGetLatestGrade() throws NoGradeAvailableException, NoRegistrationException {
-    module1.getGrades().add(new Grade(70));
-    module1.getGrades().add(new Grade(90));
-    assertEquals(90, student.getGrade(module1).score, "Latest grade should be retrieved.");
+  public void testGetGradeMultipleGrades() throws NoGradeAvailableException {
+    // Test 15
+    student.addGrade(grade1);
+    student.addGrade(new Grade(75, module1));
+    Grade retrievedGrade = student.getGrade(module1);
+    assertEquals(grade1, retrievedGrade);
   }
 
   /**
-   * Tests that an exception is thrown when retrieving a grade from an unregistered module.
+   * Test 16: Registering for multiple modules. 
    */
   @Test
-  @DisplayName("Throws exception when retrieving grade from unregistered module")
-  void testGetGradeFromUnregisteredModule() {
-    assertThrows(NoRegistrationException.class, () -> student.getGrade(module2),
-        "Should throw exception for unregistered module.");
+  public void testRegisterMultipleModules() throws NoRegistrationException {
+    // Test 16
+    student.registerModule(module1);
+    student.registerModule(module2);
+    assertEquals(2, student.getRegistrations().size());
   }
 
   /**
-   * Tests that an exception is thrown when retrieving a grade from a module with no grades.
+   * Test 17: Computing average with grades of zero.
    */
   @Test
-  @DisplayName("Throws exception when retrieving grade with no grades available")
-  void testGetGradeNoGrades() {
-    assertThrows(NoGradeAvailableException.class, () -> student.getGrade(module1),
-        "Should throw exception when no grades are available.");
+  public void testComputeAverageZeroGrades() throws NoGradeAvailableException {
+    // Test 17
+    student.addGrade(new Grade(0, module1));
+    float average = student.computeAverage();
+    assertEquals(0.0f, average);
+  }
+
+  /**
+   * Test 18: Adding a grade with negative score. How bruh?
+   */
+  @Test
+  public void testAddGradeNegativeScore() {
+    // Test 18
+    Grade negativeGrade = new Grade(-10, module1);
+    student.addGrade(negativeGrade);
+    assertEquals(-10, student.getGrades().get(0).getScore());
+  }
+
+  /**
+   * Test 19: Changing the student's ID. Very weird but might happen.
+   */
+  @Test
+  public void testSetAndGetId() {
+    // Test 19
+    student.setId(5L);
+    assertEquals(5L, student.getId());
+  }
+
+  /**
+   * Test 20: Updating the email. (yeah I need this deffo)
+   */
+  @Test
+  public void testSetAndGetEmail() {
+    // Test 20
+    student.setEmail("new.email@example.com");
+    assertEquals("new.email@example.com", student.getEmail());
   }
 }
