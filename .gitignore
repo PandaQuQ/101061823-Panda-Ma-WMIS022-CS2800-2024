@@ -201,5 +201,7 @@ fabric.properties
 # Ignore all local history of files
 .history
 .ionide
+### building cache
+CW1/target/
 
 # End of https://www.toptal.com/developers/gitignore/api/visualstudiocode,intellij,eclipse
