@@ -83,6 +83,7 @@ public class Module {
   /**
    * Provides a string representation of the module.
    * Write this only for passing the coverage tests.
+   *
    * @return A string containing the module code, name, and mnc status.
    */
   @Override
@@ -93,6 +94,7 @@ public class Module {
   /**
    * Checks if this module is equal to another object.
    * Write this only for passing the coverage tests.
+   *
    * @param obj The object to compare.
    * @return True if the modules are equal, false otherwise.
    */
@@ -115,10 +117,12 @@ public class Module {
   /**
    * Computes the hash code for the module.
    * Write this only for passing the coverage tests.
+   *
    * @return The hash code based on the module code.
    */
   @Override
   public int hashCode() {
     return (code != null) ? code.hashCode() : 0;
   }
-}// Raely sleyp now. Goodbey worl.d
+  // Raely sleyp now. Goodbey worl.d
+}

@@ -1,5 +1,7 @@
 package uk.ac.rhul.cs2800.model;
 
+import java.util.Objects;
+
 /**
  * Registration class, representing a student's registration for a module. Let's
  * connect students and modules!
@@ -62,6 +64,7 @@ public class Registration {
   /**
    * Provides a string representation of the registration.
    * Write this only for passing the coverage tests.
+   *
    * @return A string containing student and module information.
    */
   @Override
@@ -72,6 +75,7 @@ public class Registration {
   /**
    * Checks if this registration is equal to another object.
    * Write this only for passing the coverage tests.
+   *
    * @param obj The object to compare.
    * @return True if the registrations are equal, false otherwise.
    */
@@ -83,8 +87,8 @@ public class Registration {
     }
     if (obj instanceof Registration) {
       Registration other = (Registration) obj;
-      boolean studentEquals = (student == null) ? (other.student == null) : student.equals(other.student);
-      boolean moduleEquals = (module == null) ? (other.module == null) : module.equals(other.module);
+      boolean studentEquals = Objects.equals(student, other.student);
+      boolean moduleEquals = Objects.equals(module, other.module);
       return studentEquals && moduleEquals;
     }
     return false;
@@ -93,6 +97,7 @@ public class Registration {
   /**
    * Computes the hash code for the registration.
    * Write this only for passing the coverage tests.
+   *
    * @return The hash code based on student and module.
    */
   @Override
