@@ -3,8 +3,7 @@ package uk.ac.rhul.cs2800.model;
 import java.util.Objects;
 
 /**
- * Registration class, representing a student's registration for a module. Let's
- * connect students and modules!
+ * Registration class, representing a student's registration for a module.
  *
  * @version 0.3
  * @since 2024-10-29

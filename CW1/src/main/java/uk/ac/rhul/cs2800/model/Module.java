@@ -2,7 +2,7 @@ package uk.ac.rhul.cs2800.model;
 
 /**
  * Module class, representing a module with a code, name, and a flag indicating if
- * it's mandatory non-condonable. Let's dive in!
+ * it's mandatory non-condonable.
  *
  * @version 0.3
  * @since 2024-10-29
