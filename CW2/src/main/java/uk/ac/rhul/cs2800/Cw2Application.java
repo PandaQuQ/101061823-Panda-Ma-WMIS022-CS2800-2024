@@ -5,7 +5,7 @@ import org.springframework.boot.SpringApplication;
 /**
  * The main class for the Spring Boot application.
  */
-public class Cw2Application {
+public final class Cw2Application {
 
   /**
    * Private constructor to prevent instantiation.
@@ -15,7 +15,8 @@ public class Cw2Application {
   }
 
   /**
-   * The main method which serves as the entry point for the Spring Boot application.
+   * The main method which serves as the entry point
+   * for the Spring Boot application.
    * @param args command-line arguments
    */
   public static void main(final String[] args) {
