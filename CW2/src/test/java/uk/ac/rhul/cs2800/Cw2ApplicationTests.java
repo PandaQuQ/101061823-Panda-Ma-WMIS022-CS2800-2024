@@ -10,7 +10,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 class Cw2ApplicationTests {
 
   /**
-    * Test to check if the Spring application context loads successfully.
+   * Test to check if the Spring application context loads successfully.
    */
   @Test
   void contextLoads() {

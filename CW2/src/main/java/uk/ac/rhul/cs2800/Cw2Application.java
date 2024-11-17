@@ -10,10 +10,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class Cw2Application {
 
   /**
-   * Private constructor to prevent instantiation.
+   * Public constructor.
    */
-  private Cw2Application() {
-    throw new UnsupportedOperationException();
+  public Cw2Application() {
   }
 
   /**
