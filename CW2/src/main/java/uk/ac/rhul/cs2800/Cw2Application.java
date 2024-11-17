@@ -10,11 +10,18 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class Cw2Application {
 
   /**
-    * The main method which serves as the entry point for the Spring Boot application.
-    *
-    * @param args command-line arguments
-    */
-  public static void main(String[] args) {
+   * Private constructor to prevent instantiation.
+   */
+  private Cw2Application() {
+    throw new UnsupportedOperationException();
+  }
+
+  /**
+   * The main method which serves as the entry point for the Spring Boot application.
+   *
+   * @param args command-line arguments
+   */
+  public static void main(final String[] args) {
     SpringApplication.run(Cw2Application.class, args);
   }
 
