@@ -23,3 +23,4 @@ public final class Cw2Application {
     SpringApplication.run(ApplicationConfig.class, args);
   }
 }
+
