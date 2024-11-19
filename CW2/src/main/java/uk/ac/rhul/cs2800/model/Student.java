@@ -1,12 +1,12 @@
 package uk.ac.rhul.cs2800.model;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import java.util.ArrayList;
+import java.util.List;
 import uk.ac.rhul.cs2800.exception.NoGradeAvailableException;
 import uk.ac.rhul.cs2800.exception.NoRegistrationException;
 
@@ -47,6 +47,10 @@ public class Student {
     this.email = email;
   }
   //Only for JPA
+  /**
+   * Constructs a Student object with default values.
+   */
+
   public Student() {}
 
   /**
@@ -203,6 +207,7 @@ public class Student {
    *
    * @return The list of grades.
    */
+  @JsonIgnore
   public List<Grade> getGrades() {
     return grades;
   }

@@ -7,17 +7,16 @@ import jakarta.persistence.Id;
  * Module class, representing a module with a code, name, and a flag indicating if
  * it's mandatory non-condonable.
  *
- * @version 0.4
+ * @version 0.5
  * @since 2024-10-29
  */
 @Entity
 public class Module {
-
+  @Id
   private String code; // The code of the module
   private String name; // The name of the module
   private boolean mnc; // Is the module mandatory non-condonable?
-  @Id
-  private Long id;
+
 
   /**
    * Constructs a Module object with the specified code, name, and mnc flag.
@@ -32,6 +31,10 @@ public class Module {
     this.mnc = mnc;
   }
   //Only for JPA
+  /**
+   * Constructs a Module object with default values.
+   */
+
   public Module() {}
 
   /**
@@ -133,22 +136,5 @@ public class Module {
     return (code != null) ? code.hashCode() : 0;
   }
 
-  /**
-   * Gets the ID of the module.
-   *
-   * @return The ID.
-   */
-  public void setId(Long id) {
-    this.id = id;
-  }
-
-  /**
-   * Sets the ID of the module.
-   *
-   * @param id The new ID.
-   */
-  public Long getId() {
-    return id;
-  }
   // Raely sleyp now. Goodbey worl.d
 }

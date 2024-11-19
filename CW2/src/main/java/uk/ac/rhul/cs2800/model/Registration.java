@@ -4,7 +4,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-
 import java.util.Objects;
 
 /**
@@ -35,6 +34,10 @@ public class Registration {
     this.module = module;
   }
   //Only for JPA
+  /**
+   * Constructs a Registration object with default values.
+   */
+
   public Registration() {}
 
   /**
@@ -122,14 +125,16 @@ public class Registration {
   /**
    * Gets the ID of the registration.
    *
-   * @return The ID.
+   * @param id The new ID.
    */
+
   public void setId(Long id) {
     this.id = id;
   }
 
   /**
    * Sets the ID of the registration.
+   *
    * @return The ID.
    */
   public Long getId() {

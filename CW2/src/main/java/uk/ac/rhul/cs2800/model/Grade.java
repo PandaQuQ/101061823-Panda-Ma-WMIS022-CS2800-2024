@@ -1,6 +1,14 @@
 package uk.ac.rhul.cs2800.model;
 
-import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
+
 /**
  * Represents a grade with a score and an associated module.
  *
@@ -25,6 +33,9 @@ public class Grade {
   private Student student; // The student associated with this grade
 
   // Default constructor (required by JPA)
+  /**
+   * Constructs a Grade object with default values.
+   */
   public Grade() {}
   /**
    * Constructs a Grade object with the specified score, student, and module.
@@ -34,6 +45,7 @@ public class Grade {
    * @param module  The module associated with the grade.
    */
   // Parameterized constructor
+
   public Grade(int score, Student student, Module module) {
     this.score = score;
     this.student = student;
@@ -99,6 +111,8 @@ public class Grade {
    *
    * @return The student.
    */
+
+  @JsonIgnore
   public Student getStudent() {
     return student;
   }
@@ -107,6 +121,7 @@ public class Grade {
    *
    * @param student The new student.
    */
+
   public void setStudent(Student student) {
     this.student = student;
   }

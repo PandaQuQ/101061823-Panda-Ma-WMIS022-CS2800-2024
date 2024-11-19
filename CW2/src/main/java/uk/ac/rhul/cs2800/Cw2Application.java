@@ -14,6 +14,7 @@ public class Cw2Application {
   /**
    * The main method which serves as the entry point
    * for the Spring Boot application.
+   *
    * @param args command-line arguments
    */
   public static void main(final String[] args) {
