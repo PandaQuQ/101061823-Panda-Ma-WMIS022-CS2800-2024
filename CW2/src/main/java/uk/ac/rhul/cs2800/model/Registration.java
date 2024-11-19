@@ -1,17 +1,28 @@
 package uk.ac.rhul.cs2800.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
 import java.util.Objects;
 
 /**
  * Registration class, representing a student's registration for a module.
  *
- * @version 0.3
+ * @version 0.4
  * @since 2024-10-29
  */
+@Entity
 public class Registration {
-
+  @ManyToOne
+  @JoinColumn(name = "student_id", nullable = false)
   private Student student; // The student who is registering
+  @ManyToOne
+  @JoinColumn(name = "module_code", nullable = false)
   private Module module;   // The module being registered for
+  @Id
+  private Long id; // Primary key for Registration entity
 
   /**
    * Constructs a Registration object with the specified student and module.
@@ -23,6 +34,8 @@ public class Registration {
     this.student = student;
     this.module = module;
   }
+  //Only for JPA
+  public Registration() {}
 
   /**
    * Gets the student associated with the registration.
@@ -104,5 +117,22 @@ public class Registration {
     int result = (student != null) ? student.hashCode() : 0;
     result = 31 * result + ((module != null) ? module.hashCode() : 0);
     return result;
+  }
+
+  /**
+   * Gets the ID of the registration.
+   *
+   * @return The ID.
+   */
+  public void setId(Long id) {
+    this.id = id;
+  }
+
+  /**
+   * Sets the ID of the registration.
+   * @return The ID.
+   */
+  public Long getId() {
+    return id;
   }
 }

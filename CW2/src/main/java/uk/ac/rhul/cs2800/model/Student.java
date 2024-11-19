@@ -2,6 +2,11 @@ package uk.ac.rhul.cs2800.model;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import uk.ac.rhul.cs2800.exception.NoGradeAvailableException;
 import uk.ac.rhul.cs2800.exception.NoRegistrationException;
 
@@ -9,18 +14,21 @@ import uk.ac.rhul.cs2800.exception.NoRegistrationException;
  * Student class, representing a student with personal details and
  * functionality to manage modules and grades.
  *
- * @version 0.3
+ * @version 0.4
  * @since 2024-10-29
  */
+@Entity
 public class Student {
-
+  @Id
   private long id; // Student ID
   private String firstName; // Student's first name
   private String lastName; // Student's last name
   private String username; // Student's username
   private String email; // Student's email
-  private List<Grade> grades; // List of grades associated with the student
-  private List<Registration> registrations; // List of module registrations
+  @OneToMany(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)
+  private List<Grade> grades = new ArrayList<>(); // List of grades associated with the student
+  @OneToMany(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)
+  private List<Registration> registrations = new ArrayList<>(); // List of module registrations
 
   /**
    * Constructs a Student object with specified details.
@@ -37,9 +45,9 @@ public class Student {
     this.lastName = lastName;
     this.username = username;
     this.email = email;
-    this.grades = new ArrayList<>();
-    this.registrations = new ArrayList<>();
   }
+  //Only for JPA
+  public Student() {}
 
   /**
    * Computes the average score from all grades.
