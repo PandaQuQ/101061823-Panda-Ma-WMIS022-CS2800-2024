@@ -9,7 +9,8 @@ import org.springframework.boot.test.context.SpringBootTest;
  * @version 0.1
  * @since 2024-10-29
  */
-@SpringBootTest
+
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public class Cw2ApplicationTests {
 
   /**
