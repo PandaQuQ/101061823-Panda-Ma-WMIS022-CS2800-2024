@@ -21,6 +21,7 @@ import uk.ac.rhul.cs2800.exception.NoRegistrationException;
 public class Student {
   @Id
   private long id; // Student ID
+
   private String firstName; // Student's first name
   private String lastName; // Student's last name
   private String username; // Student's username
