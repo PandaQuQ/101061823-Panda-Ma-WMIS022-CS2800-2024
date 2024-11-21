@@ -1,82 +1,44 @@
-package uk.ac.rhul.cs2800.controller;
+package uk.ac.rhul.cs2800.dto;
 
-import jakarta.validation.Valid;
-import java.util.Map;
-import java.util.Optional;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import uk.ac.rhul.cs2800.dto.GradeRequest;
-import uk.ac.rhul.cs2800.model.Grade;
-import uk.ac.rhul.cs2800.model.Module;
-import uk.ac.rhul.cs2800.model.Student;
-import uk.ac.rhul.cs2800.repository.GradeRepository;
-import uk.ac.rhul.cs2800.repository.ModuleRepository;
-import uk.ac.rhul.cs2800.repository.StudentRepository;
-
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
- * REST Controller for managing Grades.
+ * DTO class for the GradeRequest object.
  *
- * @version 0.3
- * @since 2024-11-18
+ * @version 0.1
+ * @since 2024-11-21
  */
-@RestController
-@RequestMapping("/grades")
-public class GradeController {
-  @Autowired
-  private GradeRepository gradeRepository;
 
-  @Autowired
-  private StudentRepository studentRepository;
+public class GradeRequest {
+  @JsonProperty("student_id")
+  private long studentId;
 
-  @Autowired
-  private ModuleRepository moduleRepository;
+  @JsonProperty("module_code")
+  private String moduleCode;
 
-  /**
-   * Handles POST requests to create a new Grade.
-   *
-   * @param gradeRequest A GradeRequest object containing "studentId", "moduleCode", and "score".
-   * @return ResponseEntity containing the created Grade or an error message.
-   */
-  @PostMapping("/addGrade")
-  public ResponseEntity<?> addGrade(@Valid @RequestBody GradeRequest gradeRequest) {
-    try {
-      // Parse the input parameters
-      long studentId = gradeRequest.getStudentId();
-      String moduleCode = gradeRequest.getModuleCode();
-      int score = gradeRequest.getScore();
+  private int score;
 
-      // Retrieve the Student and Module
-      Optional<Student> studentOpt = studentRepository.findById(studentId);
-      Optional<Module> moduleOpt = moduleRepository.findByCode(moduleCode);
+  public long getStudentId() {
+    return studentId;
+  }
 
-      if (studentOpt.isEmpty()) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(Map.of("error", "Invalid studentId: " + studentId));
-      }
+  public void setStudentId(long studentId) {
+    this.studentId = studentId;
+  }
 
-      if (moduleOpt.isEmpty()) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(Map.of("error", "Invalid moduleCode: " + moduleCode));
-      }
+  public String getModuleCode() {
+    return moduleCode;
+  }
 
-      Student student = studentOpt.get();
-      Module module = moduleOpt.get();
+  public void setModuleCode(String moduleCode) {
+    this.moduleCode = moduleCode;
+  }
 
-      // Create and save the Grade
-      Grade grade = new Grade(score, student, module);
-      Grade savedGrade = gradeRepository.save(grade);
+  public int getScore() {
+    return score;
+  }
 
-      return ResponseEntity.status(HttpStatus.CREATED).body(savedGrade);
-    } catch (Exception e) {
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-              .body(Map.of("error", "An internal server error occurred: " + e.getMessage()));
-    }
+  public void setScore(int score) {
+    this.score = score;
   }
 }
-
