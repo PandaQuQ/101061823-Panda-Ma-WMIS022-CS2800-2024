@@ -6,9 +6,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * Putting the Registration class through its paces. Let's see if registrations are handled properly!
+ * Unit tests for the Registration class.
  *
- * @version 0.3
+ * @version 0.4
  * @since 2024-10-29
  */
 public class RegistrationTest {
@@ -18,7 +18,7 @@ public class RegistrationTest {
   private Module module;
 
   /**
-   * Setting up our test subjects.
+   * Sets up the test environment.
    */
   @BeforeEach
   public void setUp() {
@@ -29,216 +29,217 @@ public class RegistrationTest {
   }
 
   /**
-   * Test 1: Checking the constructor and getters.
+   * Tests the constructor and getters.
    */
   @Test
   public void testConstructorAndGetters() {
-    // Test 1
-    assertEquals(student, registration.getStudent());
-    assertEquals(module, registration.getModule());
+    assertEquals(student, registration.getStudent(), "Student should match the provided student");
+    assertEquals(module, registration.getModule(), "Module should match the provided module");
   }
 
   /**
-   * Test 2: Changing the student in the registration.
+   * Tests setting the student.
    */
   @Test
   public void testSetStudent() {
-    // Test 2
     Student newStudent = new Student(2L, "Jane", "Smith", "js456", "jane.smith@example.com");
     registration.setStudent(newStudent);
-    assertEquals(newStudent, registration.getStudent());
+    assertEquals(newStudent, registration.getStudent(), "Student should be updated to the new student");
   }
 
   /**
-   * Test 3: Changing the module in the registration.
+   * Tests setting the module.
    */
   @Test
   public void testSetModule() {
-    // Test 3
     Module newModule = new Module("CS102", "Data Structures", false);
     registration.setModule(newModule);
-    assertEquals(newModule, registration.getModule());
+    assertEquals(newModule, registration.getModule(), "Module should be updated to the new module");
   }
 
   /**
-   * Test 4: Checking out the toString method.
+   * Tests the toString method.
    */
   @Test
   public void testToString() {
-    // Test 4
     String expected = "Registration{student=" + student + ", module=" + module + '}';
-    assertEquals(expected, registration.toString());
+    assertEquals(expected, registration.toString(), "toString output should match the expected format");
   }
 
   /**
-   * Test 5: Comparing two identical registrations. Should be equal(hpflly)
+   * Tests equality between identical registrations.
    */
   @Test
   public void testEqualsSame() {
-    // Test 5
     Registration sameRegistration = new Registration(student, module);
-    assertEquals(registration, sameRegistration);
+    assertEquals(registration, sameRegistration, "Registrations with the same student and module should be equal");
   }
 
   /**
-   * Test 6: Comparing registrations with different students.
+   * Tests equality between registrations with different students.
    */
   @Test
   public void testEqualsDifferentStudent() {
-    // Test 6
     Student newStudent = new Student(2L, "Jane", "Smith", "js456", "jane.smith@example.com");
     Registration differentRegistration = new Registration(newStudent, module);
-    assertNotEquals(registration, differentRegistration);
+    assertNotEquals(registration, differentRegistration, "Registrations with different students should not be equal");
   }
 
   /**
-   * Test 7: Comparing registrations with different modules. Deffo different.
+   * Tests equality between registrations with different modules.
    */
   @Test
   public void testEqualsDifferentModule() {
-    // Test 7
     Module newModule = new Module("CS102", "Data Structures", false);
     Registration differentRegistration = new Registration(student, newModule);
-    assertNotEquals(registration, differentRegistration);
+    assertNotEquals(registration, differentRegistration, "Registrations with different modules should not be equal");
   }
 
   /**
-   * Test 8: Checking hash code consistency. (Dunno why I need this but for passing Jacoco it's fine)
+   * Tests hash code consistency.
    */
   @Test
   public void testHashCodeConsistency() {
-    // Test 8
     Registration sameRegistration = new Registration(student, module);
-    assertEquals(registration.hashCode(), sameRegistration.hashCode());
+    assertEquals(registration.hashCode(), sameRegistration.hashCode(), "Hash codes should be equal for equal registrations");
   }
 
   /**
-   * Test 9: Comparing with null. Should not be equal.
+   * Tests comparing with null.
    */
   @Test
   public void testEqualsNull() {
-    // Test 9
-    assertNotEquals(registration, null);
+    assertNotEquals(registration, null, "Registration should not be equal to null");
   }
 
   /**
-   * Test 10: Comparing with a different type of object.
+   * Tests comparing with a different type.
    */
   @Test
   public void testEqualsDifferentObject() {
-    // Test 10
-    assertNotEquals(registration, "Just a string");
+    assertNotEquals(registration, "Just a string", "Registration should not be equal to a different type");
   }
 
   /**
-   * Test 11: Setting student to null. (Really?)
+   * Tests setting the student to null.
    */
   @Test
   public void testSetStudentNull() {
-    // Test 11
     registration.setStudent(null);
-    assertNull(registration.getStudent());
+    assertNull(registration.getStudent(), "Student should be set to null");
   }
 
   /**
-   * Test 12: Setting module to null. (...)
+   * Tests setting the module to null.
    */
   @Test
   public void testSetModuleNull() {
-    // Test 12
     registration.setModule(null);
-    assertNull(registration.getModule());
+    assertNull(registration.getModule(), "Module should be set to null");
   }
 
   /**
-   * Test 13: Creating a registration with null student. 
+   * Tests creating a registration with a null student.
    */
   @Test
   public void testConstructorNullStudent() {
-    // Test 13
     Registration nullStudentRegistration = new Registration(null, module);
-    assertNull(nullStudentRegistration.getStudent());
-    assertEquals(module, nullStudentRegistration.getModule());
+    assertNull(nullStudentRegistration.getStudent(), "Student should be null");
+    assertEquals(module, nullStudentRegistration.getModule(), "Module should match the provided module");
   }
 
   /**
-   * Test 14: Creating a registration with null module. 
+   * Tests creating a registration with a null module.
    */
   @Test
   public void testConstructorNullModule() {
-    // Test 14
     Registration nullModuleRegistration = new Registration(student, null);
-    assertEquals(student, nullModuleRegistration.getStudent());
-    assertNull(nullModuleRegistration.getModule());
+    assertEquals(student, nullModuleRegistration.getStudent(), "Student should match the provided student");
+    assertNull(nullModuleRegistration.getModule(), "Module should be null");
   }
 
   /**
-   * Test 15: Comparing registrations where both student and module are null. 
+   * Tests equality when both student and module are null.
    */
   @Test
   public void testEqualsBothNull() {
-    // Test 15
     Registration registrationA = new Registration(null, null);
     Registration registrationB = new Registration(null, null);
-    assertEquals(registrationA, registrationB);
+    assertEquals(registrationA, registrationB, "Registrations with null student and module should be equal");
   }
 
   /**
-   * Test 16: Checking hash code when fields are null. Should handle gracefully.
+   * Tests hash code when fields are null.
    */
   @Test
   public void testHashCodeNullFields() {
-    // Test 16
     Registration nullFieldsRegistration = new Registration(null, null);
-    assertEquals(0, nullFieldsRegistration.hashCode());
+    assertEquals(0, nullFieldsRegistration.hashCode(), "Hash code should be 0 when fields are null");
   }
 
   /**
-   * Test 17: Checking toString when fields are null.
+   * Tests toString when fields are null.
    */
   @Test
   public void testToStringNullFields() {
-    // Test 17
     registration.setStudent(null);
     registration.setModule(null);
     String expected = "Registration{student=null, module=null}";
-    assertEquals(expected, registration.toString());
+    assertEquals(expected, registration.toString(), "toString output should match the expected format when fields are null");
   }
 
   /**
-   * Test 18: Changing both student and module after creation.
+   * Tests changing both student and module after creation.
    */
   @Test
   public void testChangeBothFields() {
-    // Test 18
     Student newStudent = new Student(3L, "Alice", "Brown", "ab789", "alice.brown@example.com");
     Module newModule = new Module("CS103", "Algorithms", true);
     registration.setStudent(newStudent);
     registration.setModule(newModule);
-
-    assertEquals(newStudent, registration.getStudent());
-    assertEquals(newModule, registration.getModule());
+    assertEquals(newStudent, registration.getStudent(), "Student should be updated to the new student");
+    assertEquals(newModule, registration.getModule(), "Module should be updated to the new module");
   }
 
   /**
-   * Test 19: Comparing registrations with same student but different module.
+   * Tests equality with same student but different module.
    */
   @Test
   public void testEqualsSameStudentDifferentModule() {
-    // Test 19
     Module newModule = new Module("CS104", "Operating Systems", false);
     Registration differentRegistration = new Registration(student, newModule);
-    assertNotEquals(registration, differentRegistration);
+    assertNotEquals(registration, differentRegistration, "Registrations with the same student but different modules should not be equal");
   }
 
   /**
-   * Test 20: Comparing registrations with different student but same module.
+   * Tests equality with different student but same module.
    */
   @Test
   public void testEqualsDifferentStudentSameModule() {
-    // Test 20
     Student newStudent = new Student(4L, "Bob", "Green", "bg012", "bob.green@example.com");
     Registration differentRegistration = new Registration(newStudent, module);
-    assertNotEquals(registration, differentRegistration);
+    assertNotEquals(registration, differentRegistration, "Registrations with different students but the same module should not be equal");
+  }
+
+  /**
+   * Tests changing only the student after creation.
+   */
+  @Test
+  public void testChangeOnlyStudent() {
+    Student newStudent = new Student(5L, "Charlie", "White", "cw456", "charlie.white@example.com");
+    registration.setStudent(newStudent);
+    assertEquals(newStudent, registration.getStudent(), "Student should be updated to the new student");
+    assertEquals(module, registration.getModule(), "Module should remain unchanged");
+  }
+
+  /**
+   * Tests changing only the module after creation.
+   */
+  @Test
+  public void testChangeOnlyModule() {
+    Module newModule = new Module("CS107", "Machine Learning", true);
+    registration.setModule(newModule);
+    assertEquals(student, registration.getStudent(), "Student should remain unchanged");
+    assertEquals(newModule, registration.getModule(), "Module should be updated to the new module");
   }
 }

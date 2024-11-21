@@ -7,12 +7,12 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-
+import java.util.Objects;
 
 /**
  * Represents a grade with a score and an associated module.
  *
- * @version 0.4
+ * @version 0.5
  * @since 2024-10-29
  */
 @Entity
@@ -86,6 +86,9 @@ public class Grade {
    * @param score The new score.
    */
   public void setScore(int score) {
+    if (score < 0 || score > 100) {
+      throw new IllegalArgumentException("Score must be between 0 and 100");
+    }
     this.score = score;
   }
 
@@ -124,5 +127,52 @@ public class Grade {
 
   public void setStudent(Student student) {
     this.student = student;
+  }
+
+  /**
+   * Returns a string representation of the grade.
+   *
+   * @return A string representation of the grade.
+   */
+  @Override
+  public String toString() {
+    return "Grade{"
+            + "score="
+            + score
+            + ", student="
+            + (student != null ? student.toString() : "null")
+            + ", module="
+            + (module != null ? module.toString() : "null")
+            + '}';
+  }
+
+  /**
+   * Compares this grade to another object for equality.
+   *
+   * @param o The object to compare to.
+   * @return True if the objects are equal, false otherwise.
+   */
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Grade grade = (Grade) o;
+    return score == grade.score
+            && Objects.equals(student, grade.student)
+            && Objects.equals(module, grade.module);
+  }
+
+  /**
+   * Generates a hash code for the grade.
+   *
+   * @return The hash code.
+   */
+  @Override
+  public int hashCode() {
+    return Objects.hash(score, student, module);
   }
 }

@@ -105,9 +105,7 @@ public class GradeTest {
   public void testGradeEquality() {
     Grade anotherGrade = new Grade(85, student, module);
     assertNotSame(grade, anotherGrade, "Grades should be different instances");
-    assertEquals(grade.getScore(), anotherGrade.getScore(), "Scores should be equal");
-    assertEquals(grade.getModule(), anotherGrade.getModule(), "Modules should be equal");
-    assertEquals(grade.getStudent(), anotherGrade.getStudent(), "Students should be equal");
+    assertTrue(grade.equals(anotherGrade), "Grades should be equal");
   }
 
   /**
@@ -119,5 +117,49 @@ public class GradeTest {
     assertNull(nullGrade.getStudent(), "Student should be null");
     assertNull(nullGrade.getModule(), "Module should be null");
     assertEquals(75, nullGrade.getScore(), "Score should be 75");
+  }
+
+  /**
+   * Tests setting the score to a negative value.
+   */
+  @Test
+  public void testSetNegativeScore() {
+    try {
+      grade.setScore(-10);
+      fail("Setting a negative score should throw an exception");
+    } catch (IllegalArgumentException e) {
+      assertEquals("Score must be between 0 and 100", e.getMessage());
+    }
+  }
+
+  /**
+   * Tests setting the score above 100.
+   */
+  @Test
+  public void testSetScoreAboveMax() {
+    try {
+      grade.setScore(110);
+      fail("Setting a score above 100 should throw an exception");
+    } catch (IllegalArgumentException e) {
+      assertEquals("Score must be between 0 and 100", e.getMessage());
+    }
+  }
+
+  /**
+   * Tests the hashCode method.
+   */
+  @Test
+  public void testHashCode() {
+    Grade anotherGrade = new Grade(85, student, module);
+    assertEquals(grade.hashCode(), anotherGrade.hashCode(), "Hash codes should be equal for equal grades");
+  }
+
+  /**
+   * Tests the toString method.
+   */
+  @Test
+  public void testToString() {
+    String expected = "Grade{score=85, student=Student{id=1, firstName='John', lastName='Doe', username='johndoe', email='john.doe@example.com'}, module=Module{code='CS101', name='Introduction to Computer Science', mandatoryNonCondonable=true}}";
+    assertEquals(expected, grade.toString(), "toString output should match the expected format");
   }
 }

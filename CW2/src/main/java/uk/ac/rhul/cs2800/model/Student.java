@@ -14,7 +14,7 @@ import uk.ac.rhul.cs2800.exception.NoRegistrationException;
  * Student class, representing a student with personal details and
  * functionality to manage modules and grades.
  *
- * @version 0.4
+ * @version 0.5
  * @since 2024-10-29
  */
 @Entity
@@ -54,11 +54,21 @@ public class Student {
   public Student() {}
 
   /**
-   * Computes the average score from all grades.
+   * Constructs a Student object with specified details.
    *
-   * @return The average score.
-   * @throws NoGradeAvailableException If no grades are available.
+   * @param l        The student's ID.
+   * @param johnDoe The student's first name.
    */
+
+  public Student(long l, String johnDoe) {
+  }
+
+  /**
+  * Computes the average score from all grades.
+  *
+  * @return The average score.
+  * @throws NoGradeAvailableException If no grades are available.
+  */
   public float computeAverage() throws NoGradeAvailableException {
     if (grades.isEmpty()) {
       throw new NoGradeAvailableException("No grades available.");
@@ -219,5 +229,30 @@ public class Student {
    */
   public List<Registration> getRegistrations() {
     return registrations;
+  }
+
+  /**
+   * toString method to represent the student as a string.
+   *
+   * @return The student as a string.
+   */
+  @Override
+  public String toString() {
+    return "Student{"
+            + "id="
+            + id
+            + ", firstName='"
+            + firstName
+            + '\''
+            + ", lastName='"
+            + lastName
+            + '\''
+            + ", username='"
+            + username
+            + '\''
+            + ", email='"
+            + email
+            + '\''
+            + '}';
   }
 }

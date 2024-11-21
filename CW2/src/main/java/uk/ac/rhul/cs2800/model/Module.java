@@ -7,7 +7,7 @@ import jakarta.persistence.Id;
  * Module class, representing a module with a code, name, and a flag indicating if
  * it's mandatory non-condonable.
  *
- * @version 0.5
+ * @version 0.6
  * @since 2024-10-29
  */
 @Entity
@@ -99,7 +99,16 @@ public class Module {
    */
   @Override
   public String toString() {
-    return "Module{" + "code='" + code + '\'' + ", name='" + name + '\'' + ", mnc=" + mnc + '}';
+    return "Module{"
+            + "code='"
+            + code
+            + '\''
+            + ", name='"
+            + name
+            + '\''
+            + ", mandatoryNonCondonable="
+            + isMnc()
+            + '}';
   }
 
   /**
