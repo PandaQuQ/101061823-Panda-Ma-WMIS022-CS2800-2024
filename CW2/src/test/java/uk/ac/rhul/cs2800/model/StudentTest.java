@@ -88,7 +88,7 @@ public class StudentTest {
    * Test adding a grade.
    */
   @Test
-  public void testAddGrade() {
+  public void testAddGrade() throws NoRegistrationException {
     student.addGrade(grade1);
     assertEquals(1, student.getGrades().size());
     assertEquals(grade1, student.getGrades().get(0));
@@ -106,7 +106,7 @@ public class StudentTest {
    * Test computing average with grades.
    */
   @Test
-  public void testComputeAverage() throws NoGradeAvailableException {
+  public void testComputeAverage() throws NoGradeAvailableException, NoRegistrationException {
     student.addGrade(grade1);
     student.addGrade(grade2);
     float average = student.computeAverage();
@@ -117,7 +117,7 @@ public class StudentTest {
    * Test getting a grade for a specific module.
    */
   @Test
-  public void testGetGrade() throws NoGradeAvailableException {
+  public void testGetGrade() throws NoGradeAvailableException, NoRegistrationException {
     student.addGrade(grade1);
     Grade retrievedGrade = student.getGrade(module1);
     assertEquals(grade1, retrievedGrade);
@@ -135,7 +135,7 @@ public class StudentTest {
    * Test retrieving all grades.
    */
   @Test
-  public void testGetGrades() {
+  public void testGetGrades() throws NoRegistrationException {
     student.addGrade(grade1);
     student.addGrade(grade2);
     assertEquals(2, student.getGrades().size());
@@ -157,7 +157,7 @@ public class StudentTest {
    * Test computing average with grades of zero.
    */
   @Test
-  public void testComputeAverageZeroGrades() throws NoGradeAvailableException {
+  public void testComputeAverageZeroGrades() throws NoGradeAvailableException, NoRegistrationException {
     student.addGrade(new Grade(0, student, module1));
     float average = student.computeAverage();
     assertEquals(0.0f, average);
@@ -167,7 +167,7 @@ public class StudentTest {
    * Test adding a grade with a negative score.
    */
   @Test
-  public void testAddGradeNegativeScore() {
+  public void testAddGradeNegativeScore() throws NoRegistrationException {
     Grade negativeGrade = new Grade(-10, student, module1);
     student.addGrade(negativeGrade);
     assertEquals(-10, student.getGrades().get(0).getScore());
