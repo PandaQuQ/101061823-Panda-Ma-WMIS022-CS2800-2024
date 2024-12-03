@@ -1,28 +1,35 @@
 package uk.ac.rhul.cs2800.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 /**
- * DTO class for the GradeRequest object.
- *
- * @version 0.1
- * @since 2024-11-21
+ * Data Transfer Object for Grade requests.
  */
-
 public class GradeRequest {
+  @NotNull
   @JsonProperty("student_id")
-  private long studentId;
+  private String studentId;
 
+  @NotBlank
   @JsonProperty("module_code")
   private String moduleCode;
 
-  private int score;
+  @Min(0)
+  @Max(100)
+  @JsonProperty("score")
+  private String score;
 
-  public long getStudentId() {
+  // Getters and setters
+
+  public String getStudentId() {
     return studentId;
   }
 
-  public void setStudentId(long studentId) {
+  public void setStudentId(String studentId) {
     this.studentId = studentId;
   }
 
@@ -34,11 +41,11 @@ public class GradeRequest {
     this.moduleCode = moduleCode;
   }
 
-  public int getScore() {
+  public String getScore() {
     return score;
   }
 
-  public void setScore(int score) {
+  public void setScore(String score) {
     this.score = score;
   }
 }
