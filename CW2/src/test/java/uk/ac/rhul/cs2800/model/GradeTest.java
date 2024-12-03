@@ -105,7 +105,7 @@ public class GradeTest {
   public void testGradeEquality() {
     Grade anotherGrade = new Grade(85, student, module);
     assertNotSame(grade, anotherGrade, "Grades should be different instances");
-    assertTrue(grade.equals(anotherGrade), "Grades should be equal");
+      assertEquals(grade, anotherGrade, "Grades should be equal");
   }
 
   /**
