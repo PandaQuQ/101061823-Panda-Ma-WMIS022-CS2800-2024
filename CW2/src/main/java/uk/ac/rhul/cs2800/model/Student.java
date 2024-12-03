@@ -86,8 +86,13 @@ public class Student {
    *
    * @param grade The grade to be added.
    */
-  public void addGrade(Grade grade) {
-    grades.add(grade);
+  public void addGrade(Grade grade) throws NoRegistrationException {
+    try {
+      grades.add(grade);
+    } catch (Exception e) {
+      throw new NoRegistrationException("Student is already registered for this module.");
+    }
+
   }
 
   /**

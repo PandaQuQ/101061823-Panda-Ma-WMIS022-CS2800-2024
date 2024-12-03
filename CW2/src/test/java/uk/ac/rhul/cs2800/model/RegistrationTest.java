@@ -242,4 +242,116 @@ public class RegistrationTest {
     assertEquals(student, registration.getStudent(), "Student should remain unchanged");
     assertEquals(newModule, registration.getModule(), "Module should be updated to the new module");
   }
+
+  /**
+   * Tests the no-args constructor.
+   */
+  @Test
+  public void testNoArgsConstructor() {
+    Registration emptyRegistration = new Registration();
+    assertNull(emptyRegistration.getStudent(), "Student should be null in no-args constructor");
+    assertNull(emptyRegistration.getModule(), "Module should be null in no-args constructor");
+    assertNull(emptyRegistration.getId(), "ID should be null in no-args constructor");
+  }
+
+  /**
+   * Tests setting and getting the ID.
+   */
+  @Test
+  public void testGetSetId() {
+    Long id = 123L;
+    registration.setId(id);
+    assertEquals(id, registration.getId(), "ID should be set and retrieved correctly");
+  }
+
+  /**
+   * Tests equality when student is null.
+   */
+  @Test
+  public void testEqualsNullStudent() {
+    Registration registrationA = new Registration(null, module);
+    Registration registrationB = new Registration(null, module);
+    assertEquals(registrationA, registrationB, "Registrations with null students but same module should be equal");
+  }
+
+  /**
+   * Tests equality when module is null.
+   */
+  @Test
+  public void testEqualsNullModule() {
+    Registration registrationA = new Registration(student, null);
+    Registration registrationB = new Registration(student, null);
+    assertEquals(registrationA, registrationB, "Registrations with same student but null modules should be equal");
+  }
+
+  /**
+   * Tests equality when one registration has null fields.
+   */
+  @Test
+  public void testEqualsOneNullField() {
+    Registration registrationA = new Registration(null, module);
+    Registration registrationB = new Registration(student, module);
+    assertNotEquals(registrationA, registrationB, "Registrations should not be equal when one has null student");
+
+    registrationA = new Registration(student, null);
+    registrationB = new Registration(student, module);
+    assertNotEquals(registrationA, registrationB, "Registrations should not be equal when one has null module");
+  }
+
+  /**
+   * Tests hash code when student is null.
+   */
+  @Test
+  public void testHashCodeNullStudent() {
+    Registration registrationA = new Registration(null, module);
+    Registration registrationB = new Registration(null, module);
+    assertEquals(registrationA.hashCode(), registrationB.hashCode(), "Hash codes should be equal when student is null");
+  }
+
+  /**
+   * Tests hash code when module is null.
+   */
+  @Test
+  public void testHashCodeNullModule() {
+    Registration registrationA = new Registration(student, null);
+    Registration registrationB = new Registration(student, null);
+    assertEquals(registrationA.hashCode(), registrationB.hashCode(), "Hash codes should be equal when module is null");
+  }
+
+  /**
+   * Tests toString when student is null.
+   */
+  @Test
+  public void testToStringNullStudent() {
+    registration.setStudent(null);
+    String expected = "Registration{student=null, module=" + module + '}';
+    assertEquals(expected, registration.toString(), "toString output should match expected format when student is null");
+  }
+
+  /**
+   * Tests toString when module is null.
+   */
+  @Test
+  public void testToStringNullModule() {
+    registration.setModule(null);
+    String expected = "Registration{student=" + student + ", module=null}";
+    assertEquals(expected, registration.toString(), "toString output should match expected format when module is null");
+  }
+  /**
+   * Tests setting and getting a null ID.
+   */
+  @Test
+  public void testSetGetNullId() {
+    registration.setId(null);
+    assertNull(registration.getId(), "ID should be null after setting to null");
+  }
+
+  /**
+   * Tests equality with the same object reference.
+   */
+  @Test
+  public void testEqualsSameReference() {
+    assertEquals(registration, registration, "A registration should be equal to itself");
+  }
+
 }
