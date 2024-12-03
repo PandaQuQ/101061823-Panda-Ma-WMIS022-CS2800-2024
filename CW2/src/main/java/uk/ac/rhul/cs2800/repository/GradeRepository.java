@@ -10,12 +10,12 @@ import uk.ac.rhul.cs2800.model.Student;
  * Repository interface for Grade entity.
  */
 public interface GradeRepository extends JpaRepository<Grade, Long> {
-    /**
-     * Finds a grade by student and module.
-     *
-     * @param student The student associated with the grade.
-     * @param module  The module associated with the grade.
-     * @return An Optional containing the grade if found, or empty if not.
-     */
-    Optional<Grade> findByStudentAndModule(Student student, Module module);
+  /**
+  * Finds a grade by student and module.
+  *
+  * @param student The student associated with the grade.
+  * @param module  The module associated with the grade.
+  * @return An Optional containing the grade if found, or empty if not.
+  */
+  Optional<Grade> findByStudentAndModule(Student student, Module module);
 }
