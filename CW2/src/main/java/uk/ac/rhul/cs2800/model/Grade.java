@@ -5,7 +5,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import java.util.Objects;
 
@@ -24,19 +23,20 @@ public class Grade {
   private int score; // The score of the grade
 
   @ManyToOne
-  @JoinColumn(name = "module_code", nullable = false)
 
   private Module module; // The module associated with this grade
 
   @ManyToOne
-  @JoinColumn(name = "student_id", nullable = false)
   private Student student; // The student associated with this grade
 
   // Default constructor (required by JPA)
+
   /**
    * Constructs a Grade object with default values.
    */
-  public Grade() {}
+  public Grade() {
+  }
+
   /**
    * Constructs a Grade object with the specified score, student, and module.
    *
@@ -45,7 +45,6 @@ public class Grade {
    * @param module  The module associated with the grade.
    */
   // Parameterized constructor
-
   public Grade(int score, Student student, Module module) {
     this.score = score;
     this.student = student;
@@ -53,6 +52,7 @@ public class Grade {
   }
 
   // Getters and setters
+
   /**
    * Gets the ID of the grade.
    *
@@ -109,6 +109,7 @@ public class Grade {
   public void setModule(Module module) {
     this.module = module;
   }
+
   /**
    * Gets the student associated with the grade.
    *
@@ -119,6 +120,7 @@ public class Grade {
   public Student getStudent() {
     return student;
   }
+
   /**
    * Sets the student associated with the grade.
    *
@@ -154,25 +156,19 @@ public class Grade {
    */
   @Override
   public boolean equals(Object o) {
-    if (this == o) {
-      return true;
-    }
-    if (o == null || getClass() != o.getClass()) {
-      return false;
-    }
+    if (this == o) return true;
+    if (o == null || getClass() != o.getClass()) return false;
     Grade grade = (Grade) o;
-    return score == grade.score
-            && Objects.equals(student, grade.student)
-            && Objects.equals(module, grade.module);
+    return Objects.equals(id, grade.id);
   }
 
   /**
-   * Generates a hash code for the grade.
+   * Returns the hash code of the grade.
    *
    * @return The hash code.
    */
   @Override
   public int hashCode() {
-    return Objects.hash(score, student, module);
+    return Objects.hash(id);
   }
 }

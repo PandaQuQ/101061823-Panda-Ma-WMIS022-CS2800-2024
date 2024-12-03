@@ -37,18 +37,25 @@ public class GradeController {
   private ModuleRepository moduleRepository;
 
   /**
-   * Handles POST requests to create a new Grade.
+   * Handles POST requests to create or update a Grade.
    *
    * @param gradeRequest A GradeRequest object containing "studentId", "moduleCode", and "score".
-   * @return ResponseEntity containing the created Grade or an error message.
+   * @return ResponseEntity containing the created or updated Grade or an error message.
    */
   @PostMapping("/addGrade")
   public ResponseEntity<?> addGrade(@Valid @RequestBody GradeRequest gradeRequest) {
     try {
       // Parse the input parameters
-      long studentId = gradeRequest.getStudentId();
+      long studentId;
+      int score;
+      try {
+        studentId = Long.parseLong(gradeRequest.getStudentId());
+        score = Integer.parseInt(gradeRequest.getScore());
+      } catch (NumberFormatException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(Map.of("error", "Invalid studentId or score format"));
+      }
       String moduleCode = gradeRequest.getModuleCode();
-      int score = gradeRequest.getScore();
 
       // Retrieve the Student and Module
       Optional<Student> studentOpt = studentRepository.findById(studentId);
@@ -67,15 +74,24 @@ public class GradeController {
       Student student = studentOpt.get();
       Module module = moduleOpt.get();
 
-      // Create and save the Grade
-      Grade grade = new Grade(score, student, module);
-      Grade savedGrade = gradeRepository.save(grade);
-
-      return ResponseEntity.status(HttpStatus.CREATED).body(savedGrade);
+      // Check if a grade already exists for the student and module
+      Optional<Grade> existingGradeOpt = gradeRepository.findByStudentAndModule(student, module);
+      Grade grade;
+      if (existingGradeOpt.isPresent()) {
+        // Update the existing grade
+        grade = existingGradeOpt.get();
+        grade.setScore(score);
+        gradeRepository.save(grade);
+        return ResponseEntity.status(HttpStatus.OK).body(grade);
+      } else {
+        // Create a new grade
+        grade = new Grade(score, student, module);
+        Grade savedGrade = gradeRepository.save(grade);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedGrade);
+      }
     } catch (Exception e) {
       return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
               .body(Map.of("error", "An internal server error occurred: " + e.getMessage()));
     }
   }
 }
-
