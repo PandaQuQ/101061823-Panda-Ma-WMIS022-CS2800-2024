@@ -1,5 +1,6 @@
 # 101061823 Panda Ma WMIS022 CS2800 2024
-
+## This is only for checkpoint 7
+## This is the 2nd change for checkpoint7
 ---
 
 > This repo is only for a ComSci student who's name is Bin Ma studying in RHUL.
